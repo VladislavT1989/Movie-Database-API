@@ -1,0 +1,113 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Database API GET Endpoints</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        h1 { color: #5642e8; }
+        h2 { color: green; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin-bottom: 10px; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+        .endpoint {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .method {
+            font-weight: bold;
+            color: green;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+        <h1>Movie App GET Endpoints</h1>
+    <h2>Movies</h2>
+    <div class="endpoint">
+        <span class="method">GET</span> /api/movies
+        <p>Description: Get a list of all movies.</p>
+        <p>Access: <a href="/api/movies" target="_blank">/api/movies</a></p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span> /api/movies/{id}
+        <p>Description: Get a movie by its ID.</p>
+        <p>Example: <a href="/api/movies/1" target="_blank">/api/movies/1</a> (replace 1 with an actual movie ID)</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span> /api/movies?year={releaseYear}
+        <p>Description: Get a movie by its ID.</p>
+        <p>Example: <a href="/api/movies?year=2025" target="_blank">/api/movies?year=2025</a></p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span> /api/movies?actor={Actor.id}
+        <p>Description: Retrieve movies that the actor with the given id has starred in</p>
+        <p>Example: <a href="/api/movies?actor=2" target="_blank">/api/movies?actor=2</a> (replace actor's ID with your option)</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span> /api/movies?genre={genreId}
+        <p>Description: Retrieve movies filtered by genre.</p>
+        <p>Example: <a href="/api/movies?genre=1" target="_blank">/api/movies?genre=1</a> (replace genre's ID with your option)</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span> /api/movies/{movieId}/actors
+        <p>Description: Retrieve all actors starring in a movie.</p>
+        <p>Example: <a href="/api/movies/5/actors" target="_blank">/api/movies/5/actors</a> (replace movie's ID with your option)</p>
+    </div>
+
+
+    <h2>Actors</h2>
+    <div class="endpoint">
+        <span class="method">GET</span> /api/actors
+        <p>Description: Get a list of all actors.</p>
+        <p>Access: <a href="/api/actors" target="_blank">/api/actors</a></p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span> /api/movies/{id}
+        <p>Description: Get a list of an actor by its ID.</p>
+        <p>Access: <a href="/api/actors/1" target="_blank">/api/actors/1</a> (replace 1 with an actual movie ID)</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span> /api/actors?name={name}
+        <p>Description: Get a list of an actor by its ID.</p>
+        <p>Access: <a href="/api/actors?name=tom" target="_blank">/api/actors?name=tom</a> (replace actor's name with your option)</p>
+    </div>
+
+    <h2>Genres</h2>
+    <div class="endpoint">
+        <span class="method">GET</span> /api/genres
+        <p>Description: Get a list of all genres.</p>
+        <p>Access: <a href="/api/genres" target="_blank">/api/genres</a></p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span> /api/genres/{id}
+        <p>Description: Get a list of a genre by its ID.</p>
+        <p>Access: <a href="/api/genres/1" target="_blank">/api/genres/1</a> (replace 1 with an actual movie ID)</p>
+    </div>
+    
+    <h2>Extra requirements</h2>
+    <div class="endpoint">
+        <span class="method">GET</span> /api/movies/search?title=matrix
+        <p>Description: Get a simple search for movies by title.</p>
+        <p>Access: <a href="/api/movies/search?title=terminator" target="_blank">api/movies/search?title=terminator</a> (replace "terminator" with an your partial match search)</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span> /api/movies?page=0&size=10
+        <p>Description: Pagination for GET requests that return multiple entities</p>
+        <p>Access: <a href="/api/movies?page=0&size=10" target="_blank">/api/movies?page=0&size=10</a></p>
+    </div>
+
+</body>
+</html>
