@@ -10,18 +10,10 @@ import org.springframework.stereotype.Service;
 
 import com.vladt.moviedatabaseapi.exceptions.ResourceNotFoundException;
 import com.vladt.moviedatabaseapi.exceptions.MovieDuplicatedException;
-import com.vladt.moviedatabaseapi.models.Actor;
-import com.vladt.moviedatabaseapi.models.Genre;
-import com.vladt.moviedatabaseapi.models.Movie;
-import com.vladt.moviedatabaseapi.repositories.ActorRepository;
-import com.vladt.moviedatabaseapi.repositories.GenreRepository;
-import com.vladt.moviedatabaseapi.repositories.MovieRepository;
-import com.vladt.moviedatabaseapi.dto.ActorDTO;
-import com.vladt.moviedatabaseapi.dto.MovieCreateDTO;
-import com.vladt.moviedatabaseapi.dto.MovieSummaryDTO;
-import com.vladt.moviedatabaseapi.dto.MovieUpdateDTO;
+import com.vladt.moviedatabaseapi.models.*;
+import com.vladt.moviedatabaseapi.repositories.*;
+import com.vladt.moviedatabaseapi.dto.*;
 
-// import jakarta.transaction.Transactional;
 
 import org.springframework.transaction.annotation.Transactional;
 
@@ -279,5 +271,34 @@ public class MovieService {
     @Transactional(readOnly = true)
     public long getMovieCount() {
         return movieRepository.countMovies();
+    }
+
+    public MovieStatsDTO getMovieStatistics() {
+    long totalMovies = movieRepository.count();
+    long totalGenres = genreRepository.count();
+    long totalActors = actorRepository.count();
+    return new MovieStatsDTO(totalMovies, totalGenres, totalActors);
+}
+
+@Transactional
+public List<MovieSummaryDTO> searchMovies(String title, Long genreId, Long actorId, Integer releaseYear) {
+    List<Movie> results = movieRepository.findAll(); // or write a proper search query
+
+    return results.stream()
+        .filter(movie ->
+            (title == null || movie.getTitle().toLowerCase().contains(title.toLowerCase())) &&
+            (genreId == null || movie.getGenres().stream().anyMatch(g -> g.getId().equals(genreId))) &&
+            (actorId == null || movie.getActors().stream().anyMatch(a -> a.getId().equals(actorId))) &&
+            (releaseYear == null || movie.getReleaseYear().equals(releaseYear))
+        )
+        .map(movie -> new MovieSummaryDTO(
+            movie.getId(),
+            movie.getTitle(),
+            movie.getReleaseYear(),
+            movie.getDuration(),
+            movie.getActors().stream().map(Actor::getName).collect(Collectors.toList()),
+            movie.getGenres().stream().map(Genre::getName).collect(Collectors.toList())
+        ))
+        .collect(Collectors.toList());
     }
 }

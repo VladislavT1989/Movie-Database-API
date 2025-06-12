@@ -9,13 +9,12 @@ import jakarta.validation.constraints.*;
 
 import lombok.*;
 
-//The @Data provides us with embedded constructors and accessors so we can reduce the written code
-@Data
 //The @Entity is there to tell Spring Data that particular class should be represented as a table in our relational database. 
 @Entity
 @Table(name = "genres")
-// @NoArgsConstructor
-// @AllArgsConstructor
+@Getter
+@Setter
+@AllArgsConstructor
 
 public class Genre {
     @Id
@@ -33,6 +32,20 @@ public class Genre {
     @ManyToMany(mappedBy = "genres")
     private Set<Movie> movies = new HashSet<>();
 
+    // === equals and hashCode based only on ID ===
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Genre)) return false;
+        Genre genre = (Genre) o;
+        return id != null && id.equals(genre.id);
+    }
+
+     @Override
+    public int hashCode() {
+        //return 31;
+        return id != null ? id.hashCode() : 0;
+    }
     // Constructors
     public Genre() {
     }
@@ -64,12 +77,18 @@ public class Genre {
     
     //Helper Methods
     public void addMovie (Movie movie) {
-        this.movies.add(movie);
-        movie.getGenres().add(this);
+        if(!this.movies.contains(movie)) {
+            this.movies.add(movie);
+            if (!movie.getGenres().contains(this)) {
+            movie.getGenres().add(this);
+        }
+        }
     }
 
     public void removeMovie (Movie movie) {
-        this.movies.remove(movie);
-        movie.getGenres().remove(this);
+       if (this.movies.contains(movie)) {
+            this.movies.remove(movie);
+            movie.getGenres().remove(this);
+        }
     }
 }

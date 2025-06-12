@@ -39,4 +39,13 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
     
     @Query("SELECT COUNT(DISTINCT a) FROM Movie m JOIN m.actors a")
     long countActors();
+
+    @Query("""
+    SELECT DISTINCT m FROM Movie m
+    LEFT JOIN FETCH m.actors
+    LEFT JOIN FETCH m.genres
+    WHERE (:title IS NULL OR LOWER(m.title) LIKE LOWER(CONCAT('%', :title, '%')))
+    """)
+    List<Movie> searchMovies(@Param("title") String title);
+
 }

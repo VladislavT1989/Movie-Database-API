@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -25,7 +26,7 @@
     </style>
 </head>
 <body>
-        <h1>Movie App GET Endpoints</h1>
+        <h1>Movie Database API GET Endpoints</h1>
     <h2>Movies</h2>
     <div class="endpoint">
         <span class="method">GET</span> /api/movies
@@ -41,8 +42,8 @@
 
     <div class="endpoint">
         <span class="method">GET</span> /api/movies?year={releaseYear}
-        <p>Description: Get a movie by its ID.</p>
-        <p>Example: <a href="/api/movies?year=2025" target="_blank">/api/movies?year=2025</a></p>
+        <p>Description: Get a movie by the year of release.</p>
+        <p>Example: <a href="/api/movies?releaseYear=2000" target="_blank">/api/movies?releaseYear=2000</a></p>
     </div>
 
     <div class="endpoint">
@@ -73,13 +74,13 @@
 
     <div class="endpoint">
         <span class="method">GET</span> /api/movies/{id}
-        <p>Description: Get a list of an actor by its ID.</p>
+        <p>Description: Get a list of an actor by their ID.</p>
         <p>Access: <a href="/api/actors/1" target="_blank">/api/actors/1</a> (replace 1 with an actual movie ID)</p>
     </div>
 
     <div class="endpoint">
         <span class="method">GET</span> /api/actors?name={name}
-        <p>Description: Get a list of an actor by its ID.</p>
+        <p>Description: Get a list of an actors by name.</p>
         <p>Access: <a href="/api/actors?name=tom" target="_blank">/api/actors?name=tom</a> (replace actor's name with your option)</p>
     </div>
 
@@ -98,14 +99,14 @@
     
     <h2>Extra requirements</h2>
     <div class="endpoint">
-        <span class="method">GET</span> /api/movies/search?title=matrix
+        <span class="method">GET</span> /api/movies/search?title=terminator
         <p>Description: Get a simple search for movies by title.</p>
-        <p>Access: <a href="/api/movies/search?title=terminator" target="_blank">api/movies/search?title=terminator</a> (replace "terminator" with an your partial match search)</p>
+        <p>Access: <a href="/api/movies/search?title=terminator" target="_blank">api/movies/search?title=terminator</a> (replace "terminator" with your partial match search)</p>
     </div>
 
     <div class="endpoint">
         <span class="method">GET</span> /api/movies?page=0&size=10
-        <p>Description: Pagination for GET requests that return multiple entities</p>
+        <p>Description: Pagination for GET requests that returns multiple entities</p>
         <p>Access: <a href="/api/movies?page=0&size=10" target="_blank">/api/movies?page=0&size=10</a></p>
     </div>
 

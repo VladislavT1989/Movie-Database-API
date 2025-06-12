@@ -3,9 +3,9 @@ package com.vladt.moviedatabaseapi.dto;
 import java.util.List;
 
 import jakarta.validation.constraints.Min;
-// import lombok.*;
+import lombok.*;
 
-// @AllArgsConstructor
+@AllArgsConstructor
 public class MovieUpdateDTO {
     private String title;
 

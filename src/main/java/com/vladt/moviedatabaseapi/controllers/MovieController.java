@@ -1,21 +1,15 @@
 package com.vladt.moviedatabaseapi.controllers;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.vladt.moviedatabaseapi.dto.ActorDTO;
-import com.vladt.moviedatabaseapi.dto.MovieCreateDTO;
-import com.vladt.moviedatabaseapi.dto.MovieSummaryDTO;
-import com.vladt.moviedatabaseapi.dto.MovieUpdateDTO;
+import com.vladt.moviedatabaseapi.dto.*;
 import com.vladt.moviedatabaseapi.services.MovieService;
 
 import jakarta.validation.Valid;
@@ -28,92 +22,68 @@ import lombok.*;
 public class MovieController {
     private final MovieService movieService;
 
-    // // Constructor dependency injection
-    // public MovieController(MovieService movieService) {
-    //     this.movieService = movieService;
-    // }
-
     //Create new movie
     @PostMapping
     public ResponseEntity<MovieSummaryDTO> createMovie(@Valid @RequestBody MovieCreateDTO request) {
-        MovieSummaryDTO movie = movieService.createMovie(request);
-        return new ResponseEntity<>(movie, HttpStatus.CREATED);
+        return new ResponseEntity<>(movieService.createMovie(request), HttpStatus.CREATED);
     }
 
     //Retrieve movie by ID
     @GetMapping("/{id}")
     public ResponseEntity<MovieSummaryDTO> getMovieById(@PathVariable Long id) {
-        MovieSummaryDTO movie = movieService.getMovieById(id);
-        return ResponseEntity.ok(movie);
+        return ResponseEntity.ok(movieService.getMovieById(id));
     }
 
-    //Retrieve movies with pagination
     @GetMapping
-    public ResponseEntity<Page<MovieSummaryDTO>> getAllMoviesWithPagination(
+    public ResponseEntity<Page<MovieSummaryDTO>> getAllMovies(
         @RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "25") int size,
-        @RequestParam(value = "genre", required = false) Long genreId,
-        @RequestParam(value = "actor", required = false) Long actorId,
-        @RequestParam(value = "year", required = false) Integer releaseYear) {
-            Pageable pageable = PageRequest.of(page, size);
-            Page<MovieSummaryDTO> movies;
-        
-            //Return filtered results without pagination
-            if (genreId != null) {
-                List<MovieSummaryDTO> filteredMovies = movieService.getMoviesByGenre(genreId);
-                return ResponseEntity.ok(new PageImpl<>(filteredMovies, pageable, filteredMovies.size()));
-            } else if (actorId != null) {
-                List<MovieSummaryDTO> filteredMovies = movieService.getMoviesByActor(actorId);
-                return ResponseEntity.ok(new PageImpl<>(filteredMovies, pageable, filteredMovies.size()));
-            } else if (releaseYear != null){
-                List<MovieSummaryDTO> filteredMovies = movieService.getMoviesByReleaseYear(releaseYear);
-                return ResponseEntity.ok(new PageImpl<>(filteredMovies, pageable, filteredMovies.size()));
-            } else {
-                //No filters
-                movies = movieService.getAllMovies(pageable);
-                return ResponseEntity.ok(movies);
-            }
-        }
+        @RequestParam(defaultValue = "50") int size,
+        @RequestParam(required = false) Long genre,
+        @RequestParam(required = false) Long actor,
+        @RequestParam(required = false) Integer releaseYear) {
 
-        @GetMapping("/search")
-        public ResponseEntity<List<MovieSummaryDTO>> searchMovies(
-            @RequestParam String title,
-            @RequestParam(required = false) Integer releaseYear) {
-                List<MovieSummaryDTO> results;
+    Pageable pageable = PageRequest.of(page, size);
 
-                if(releaseYear != null) {
-                    results = movieService.getMoviesByTitleAndYear(title, releaseYear);
-                } else {
-                    results = movieService.getMoviesByTitle(title);
-                }
-            return ResponseEntity.ok(results);
-        }
+    if (genre != null || actor != null || releaseYear != null) {
+        List<MovieSummaryDTO> filteredMovies = movieService.searchMovies(null, genre, actor, releaseYear);
+        return ResponseEntity.ok(
+            new org.springframework.data.domain.PageImpl<>(filteredMovies, pageable, filteredMovies.size())
+        );
+    }
 
-        @GetMapping("/{id}/actors")
-            public ResponseEntity<List<ActorDTO>> getActorsForMovie(@PathVariable Long id) {
-                List<ActorDTO> actors = movieService.getActorsByMovieId(id);
-                return ResponseEntity.ok(actors);
-        }
+    return ResponseEntity.ok(movieService.getAllMovies(pageable));
+}
 
-        @PatchMapping("/{id}")
-        public ResponseEntity<MovieSummaryDTO> updateMovie(@PathVariable Long id, @Valid @RequestBody MovieUpdateDTO request) {
-            MovieSummaryDTO updatedMovie = movieService.updateMovie(id, request);
-            return ResponseEntity.ok(updatedMovie);
-        }
+    @GetMapping("/search")
+     public ResponseEntity<List<MovieSummaryDTO>> searchMovies(@RequestParam(required = false) String title,
+                                                              @RequestParam(required = false) Long genreId,
+                                                              @RequestParam(required = false) Long actorId,
+                                                              @RequestParam(required = false) Integer releaseYear
+                                                              ) {
+        return ResponseEntity.ok(movieService.searchMovies(title, genreId, actorId, releaseYear));
+    }
 
-        @DeleteMapping("/{id}")
-        public ResponseEntity<Void> deleteMovie(@PathVariable Long id, @RequestParam(defaultValue = "false") boolean force) {
+
+    @GetMapping("/{id}/actors")
+    public ResponseEntity<List<ActorDTO>> getActorsForMovie(@PathVariable Long id) {
+        return ResponseEntity.ok(movieService.getActorsByMovieId(id));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<MovieSummaryDTO> updateMovie(@PathVariable Long id,
+                                                      @Valid @RequestBody MovieUpdateDTO request) {
+        return ResponseEntity.ok(movieService.updateMovie(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteMovie(@PathVariable Long id, @RequestParam(defaultValue = "false") boolean force) {
             movieService.deleteMovie(id, force);
             return ResponseEntity.noContent().build();
-        }
+    }
 
-        @GetMapping("/stats")
-        public ResponseEntity<Map<String, Long>> getMovieStatistics() {
-            Map<String, Long> stats = new HashMap<>();
-            stats.put("totalMovies", movieService.getMovieCount());
-            stats.put("totalGenres", movieService.getGenreCount());
-            stats.put("totalActors", movieService.getActorCount());
-            return ResponseEntity.ok(stats);
-        }
+    @GetMapping("/stats")
+    public ResponseEntity<MovieStatsDTO> getMovieStatistics() {
+        return ResponseEntity.ok(movieService.getMovieStatistics());
+    }
 }
 

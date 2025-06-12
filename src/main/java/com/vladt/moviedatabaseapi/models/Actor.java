@@ -4,20 +4,19 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 
-//The @Data provides us with embedded constructors and accessors so we can reduce the written code
-@Data
 //The @Entity is there to tell Spring Data that particular class should be represented as a table in our relational database. 
 @Entity
 @Table(name = "actors")
-// @NoArgsConstructor
-// @AllArgsConstructor
+@NoArgsConstructor
+@AllArgsConstructor
 public class Actor {
     @Id
     //This is to avoid duplication of ID
@@ -30,14 +29,27 @@ public class Actor {
 
     @Past(message = "Birth date must be in the past")
     @JsonFormat(pattern = "yyyy-MM-dd", shape = JsonFormat.Shape.STRING)
-    @Column(name = "birth_date")
-    //private Long birthDate;
+    @Column(name = "birthdate")
     private LocalDate birthDate;
 
-    @JsonIgnore
+    @JsonBackReference
     @ManyToMany(mappedBy = "actors")
     private Set<Movie> movies = new HashSet<>();
 
+    // === equals and hashCode based only on ID ===
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Actor)) return false;
+        Actor actor = (Actor) o;
+        return id != null && id.equals(actor.id);
+    }
+
+     @Override
+    public int hashCode() {
+        //return 31;
+        return id != null ? id.hashCode() : 0;
+    }
     //Constructors
     public Actor(String name, LocalDate birthDate) {
         this.name = name;
@@ -75,12 +87,18 @@ public class Actor {
 
     //Helper Methods
     public void addMovie (Movie movie) {
-        this.movies.add(movie);
-        movie.getActors().add(this);
+        if (!this.movies.contains(movie)) {
+            this.movies.add(movie);
+        if (!movie.getActors().contains(this)) {
+            movie.getActors().add(this);
+        }
+    }
     }
 
     public void removeMovie (Movie movie) {
-        this.movies.remove(movie);
-        movie.getActors().remove(this);
+        if(this.movies.contains(movie)) {
+            this.movies.remove(movie);
+            movie.getActors().remove(this);
+        }
     }
 }

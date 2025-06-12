@@ -1,5 +1,6 @@
 package com.vladt.moviedatabaseapi.repositories;
 
+import com.vladt.moviedatabaseapi.dto.ActorDTO;
 import com.vladt.moviedatabaseapi.models.Actor;
 
 import java.util.List;
@@ -11,12 +12,15 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ActorRepository extends JpaRepository<Actor, Long> {
-    List<Actor> findByNameContainingIgnoreCase(String name);
 
-    //Custom methods
-    @Query("SELECT a FROM Actor a JOIN a.movies m WHERE m.id = :movieId")
-    List<Actor> findByMovieId(@Param("movieId") Long movieId);
-    
-    @Query("SELECT a FROM Actor a JOIN a.movies m WHERE LOWER(m.title) LIKE LOWER(CONCAT('%', :title, '%'))")
-    List<Actor> findByMovieTitle(@Param("title") String title);
+    @Query("SELECT new com.vladt.moviedatabaseapi.dto.ActorDTO(a.id, a.name, a.birthDate) FROM Actor a WHERE LOWER(a.name) LIKE LOWER(CONCAT('%', :name, '%'))")
+List<ActorDTO> findByNameContainingIgnoreCaseAsDTO(@Param("name") String name);
+
+
+    @Query("SELECT new com.vladt.moviedatabaseapi.dto.ActorDTO(a.id, a.name, a.birthDate) FROM Actor a JOIN a.movies m WHERE m.id = :movieId")
+List<ActorDTO> findByMovieId(@Param("movieId") Long movieId);
+
+    @Query("SELECT new com.vladt.moviedatabaseapi.dto.ActorDTO(a.id, a.name, a.birthDate) FROM Actor a JOIN a.movies m WHERE LOWER(m.title) LIKE LOWER(CONCAT('%', :title, '%'))")
+    List<ActorDTO> findByMovieTitle(@Param("title") String title);
+
 }

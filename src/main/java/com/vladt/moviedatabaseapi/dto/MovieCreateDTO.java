@@ -6,10 +6,11 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-// import lombok.*;
+import lombok.*;
 
-// @AllArgsConstructor
-// @NoArgsConstructor
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class MovieCreateDTO {
     @NotBlank(message = "Movie title cannot be blank")
     private String title;
@@ -28,45 +29,4 @@ public class MovieCreateDTO {
     public Object getActorIds;
 
     public Object getGenreIds;
-
-    // Getters and Setters
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public Integer getReleaseYear() {
-        return releaseYear;
-    }
-
-    public void setReleaseYear(Integer releaseYear) {
-        this.releaseYear = releaseYear;
-    }
-
-    public Integer getDuration() {
-        return duration;
-    }
-
-    public void setDuration(Integer duration) {
-        this.duration = duration;
-    }
-
-    public List<Long> getActorIds() {
-        return actorIds;
-    }
-
-    public void setActorIds(List<Long> actorIds) {
-        this.actorIds = actorIds;
-    }
-
-    public List<Long> getGenreIds() {
-        return genreIds;
-    }
-
-    public void setGenreIds(List<Long> genreIds) {
-        this.genreIds = genreIds;
-    }
 }

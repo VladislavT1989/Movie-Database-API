@@ -15,19 +15,13 @@ import com.vladt.moviedatabaseapi.repositories.MovieRepository;
 import lombok.*;
 
 @Component
-// @AllArgsConstructor
+@AllArgsConstructor
 public class SampleLoader implements CommandLineRunner {
     
     private final GenreRepository genreRepository;
     private final MovieRepository movieRepository;
     private final ActorRepository actorRepository;
 
-    // Spring will automatically inject these repositories
-    public SampleLoader(GenreRepository genreRepository, MovieRepository movieRepository, ActorRepository actorRepository) {
-        this.genreRepository = genreRepository;
-        this.movieRepository = movieRepository;
-        this.actorRepository = actorRepository;
-    }
     @Override
     public void run(String... args) throws Exception {
         // Check if data already exists to prevent duplicates on every restart 

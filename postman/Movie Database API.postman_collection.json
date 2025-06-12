@@ -1,0 +1,672 @@
+{
+	"info": {
+		"_postman_id": "e2f61070-18db-4dbd-bcf0-f7800fc9ff0f",
+		"name": "Movie Database API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33120966"
+	},
+	"item": [
+		{
+			"name": "Actor",
+			"item": [
+				{
+					"name": "GET",
+					"item": [
+						{
+							"name": "Retrieve all actors",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/actors",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"actors"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Retrieve an actor by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/actors/4",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"actors",
+										"4"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Retrieve an actor filtered by name",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/actors?name=christopher",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"actors"
+									],
+									"query": [
+										{
+											"key": "name",
+											"value": "christopher"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "POST",
+					"item": [
+						{
+							"name": "Create an actor",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"New Actor\",\r\n    \"birthDate\": \"YYYY-MM-DD\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/actors",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"actors"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "PATCH",
+					"item": [
+						{
+							"name": "Modify an actor",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"New Modified Actor\",\r\n    \"birthDate\": \"YYYY-MM-DD\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/actors/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"actors",
+										"1"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "DELETE",
+					"item": [
+						{
+							"name": "Delete an actor",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/actors/2",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"actors",
+										"2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete an actor with force",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/actors/2?force=true",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"actors",
+										"2"
+									],
+									"query": [
+										{
+											"key": "force",
+											"value": "true"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Genre",
+			"item": [
+				{
+					"name": "GET",
+					"item": [
+						{
+							"name": "Retrieve all genres",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/genres",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"genres"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Retrieve genre by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/genres/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"genres",
+										"1"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "POST",
+					"item": [
+						{
+							"name": "Add a genre",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Insert genre name here\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/genres",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"genres"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "PATCH",
+					"item": [
+						{
+							"name": "Update a genre",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Romance\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/genres/6",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"genres",
+										"6"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "DELETE",
+					"item": [
+						{
+							"name": "Delete a genre",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/genres/5",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"genres",
+										"5"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete a genre with force",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/genres/5?force=true",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"genres",
+										"5"
+									],
+									"query": [
+										{
+											"key": "force",
+											"value": "true"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Movie",
+			"item": [
+				{
+					"name": "GET",
+					"item": [
+						{
+							"name": "Retrieve all movies",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/movies",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Filter movies by year",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/movies?releaseYear=2000",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									],
+									"query": [
+										{
+											"key": "releaseYear",
+											"value": "2000"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Retrieve all actors starring in a movie",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/movies/15/actors",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"movies",
+										"15",
+										"actors"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Retrieve movies filtered by actor",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/movies?actor=4",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									],
+									"query": [
+										{
+											"key": "actor",
+											"value": "4"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Retrieve movies filtered by genre",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/movies?genre=4",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									],
+									"query": [
+										{
+											"key": "genre",
+											"value": "4"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "POST",
+					"item": [
+						{
+							"name": "Add a movie",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"Taxi Driver\",\r\n    \"releaseYear\": 1976, \r\n    \"duration\": 114,\r\n    \"actorIds\": [14],\r\n    \"genreIds\": [3]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/movies",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "PATCH",
+					"item": [
+						{
+							"name": "Modify a movie",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"title\": \"Godfather\",\r\n  \"releaseYear\": 1972, \r\n    \"duration\": 175\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/movies/23",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"movies",
+										"23"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "DELETE",
+					"item": [
+						{
+							"name": "Delete a movie",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/movies/18",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"movies",
+										"18"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete a movie with force",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/movies/18?force=true",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"movies",
+										"18"
+									],
+									"query": [
+										{
+											"key": "force",
+											"value": "true"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Basic Search",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/movies/search?title=terminator",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"movies",
+						"search"
+					],
+					"query": [
+						{
+							"key": "title",
+							"value": "terminator"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Pagination",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/movies?page=0&size=10",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"movies"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "size",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
