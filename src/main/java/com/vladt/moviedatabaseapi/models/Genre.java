@@ -23,7 +23,6 @@ public class Genre {
     @Setter(AccessLevel.NONE) //This is so that ID cannot be changed from outside
     private Long id;
 
-    @NotBlank(message = "Genre name cannot be blank")
     @Size(min = 2, max = 50, message = "Genre name must be between 2 and 50 characters")
     @Column(nullable = false, unique = true)
     private String name;
