@@ -1,4 +1,4 @@
-# Description
+# Movie-Database-API
 
 This project is a Spring Boot RESTful API for managing movie information, including details about movies, their associated actors, and genres. It provides a robust backend for a movie catalog system, allowing for CRUD (Create, Read, Update, Delete) operations on these entities.
 
@@ -16,7 +16,8 @@ This project is a Spring Boot RESTful API for managing movie information, includ
    - Java 17+
    - Maven 3.6+
    - PostMan desktop app
-   ## Database Configuration
+
+## Database Configuration
 
 This project uses JPA with Hibernate to interact with a SQLite database. SQLite is a file-based, embedded database, meaning it doesn't require a separate server process and stores all data in a single file within your project or a specified location.
 
